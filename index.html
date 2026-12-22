@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yerlan's Docker Lab </title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        background: #eef4f9;
+        color: #172537;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 1.5rem;
+        box-sizing: border-box;
+      }
+
+      main {
+        width: min(100%, 42rem);
+        box-sizing: border-box;
+        padding: clamp(1.75rem, 6vw, 4rem);
+        border-top: 0.35rem solid #167873;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 1rem 2.5rem #17253714;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 1rem 0 0;
+        color: #42576b;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root { background: #101823; color: #edf4fa; }
+        main { background: #182536; border-color: #54c9bf; }
+        p { color: #b2c6d9; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Yerlan Docker Lab</h1>
+      <p>A static website served by Nginx from a Docker image built on my Mac.</p>
+    </main>
+  </body>
+</html>

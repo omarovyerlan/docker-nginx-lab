@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: devops-nginx-lab:local
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "/bin/busybox", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
