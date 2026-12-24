@@ -31,7 +31,7 @@ jobs:
             "http://127.0.0.1:${HOST_PORT}/")
           echo "HTTP status: $status"
           test "$status" = 200
-          grep -F '<h1>Yerlan Docker Lab</h1>' "$RUNNER_TEMP/page.html"
+          grep -F '<h1>Wrong Docker Lab</h1>' "$RUNNER_TEMP/page.html"
 
       - name: Show container logs if a check fails
         if: failure()
