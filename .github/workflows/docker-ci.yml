@@ -1,0 +1,42 @@
+name: Docker CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HOST_PORT: "8081"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build and start the site
+        run: |
+          docker compose up --build --wait --wait-timeout 60
+          docker compose ps
+
+      - name: Verify HTTP status and page heading
+        run: |
+          status=$(curl -fsS --max-time 10 \
+            --output "$RUNNER_TEMP/page.html" \
+            --write-out '%{http_code}' \
+            "http://127.0.0.1:${HOST_PORT}/")
+          echo "HTTP status: $status"
+          test "$status" = 200
+          grep -F '<h1>Yerlan Docker Lab</h1>' "$RUNNER_TEMP/page.html"
+
+      - name: Show container logs if a check fails
+        if: failure()
+        run: docker compose logs --tail=30 web
+
+      - name: Stop the site
+        if: always()
+        run: docker compose down
